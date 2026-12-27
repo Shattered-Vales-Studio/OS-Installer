@@ -46,10 +46,23 @@ try the workflow without publishing). It downloads and checks Fedora's
 netinst ISO, builds the Core, Studio and Home network ISOs and creates a
 release tagged `f<release>-<date>`, marked Latest.
 
+## Build a full set in GitHub Actions
+
+Run **build-isos** from Actions or push a branch under `build-isos/`.
+The default set is nine installers on separate x86-64 runners. Each edition
+gets a network installer and two offline installers (base and NVIDIA).
+Manual runs can select an edition and installer type. All use the latest
+channel. A newer push to the same build branch cancels its previous run.
+
+Open the run and download the desired artifact within three days. Extract
+the ZIP, check the ISO with the included SHA-256 file, then flash the ISO.
+The workflow checks the checksum and UEFI boot entry before upload. It
+does not publish a release. Rerun failed jobs to retry just those images.
+
 ## Build USB installers yourself
 
 Offline ISOs are not released (each is several GB, over GitHub's 2 GiB
-limit); whoever needs one builds it with `build-all.sh`. Nothing is uploaded
+limit); you can also build them locally with `build-all.sh`. Nothing is uploaded
 anywhere: finished ISOs and their checksums land in a folder you can open,
 `~/ShatteredValesOS-ISOs/` by default, named like
 `ShatteredValesOS-Home-Base-F45-Offline.iso` or
